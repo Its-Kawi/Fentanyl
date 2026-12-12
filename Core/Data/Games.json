@@ -2,21 +2,21 @@
     "NDS": {
         "Name": "Natural Disaster Survival",
         "Works": true,
-        "Status": 0,
+        "Status": 7,
 
         "Games": [ 189707 ]
     },
     "Funky-Friday": {
         "Name": "Funky Friday",
         "Works": true,
-        "Status": 0,
+        "Status": 1,
 
         "Games": [ 6447798030, 2404080894 ]
     },
     "Pressure": {
         "Name": "Pressure",
         "Works": true,
-        "Status": 0,
+        "Status": 1,
 
         "Games": [ 12411473842, 4367208330 ]
     }
