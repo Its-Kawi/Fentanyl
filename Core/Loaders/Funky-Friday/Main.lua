@@ -3,9 +3,9 @@ local cons = { }
 local GITHUB = "https://raw.githubusercontent.com/Its-Kawi/"
 local util = (getfenv().getgenv or function() return _G end)().QKUtil or (function() local url = GITHUB .. "Utilities/refs/heads/main/Utility/Main.lua" local rf, IF = getfenv().readfile or getfenv().read_file, getfenv().isfile or getfenv().is_file return loadstring(rf and IF and IF("QUtil/Utility.lua") and rf("QUtil/Utility.lua") or getfenv().request and getfenv().request({ Url = url, Method = "GET" }).Body or game:HttpGet(url))() end)()
 
-local window = util:NullFireWindow()
+local window = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Libraries/Window/Main.lua")
+local lib = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Loaders/Funky-Friday/Autoplay.lua")
 local esp = util:ESP()
-local lib = util:FunkyFridayAutoPlay()
 
 esp:InitClass("Inactive Stages", { Color = Color3.fromRGB(85, 170, 127) })
 
@@ -407,7 +407,7 @@ pna = frameworkTab:AddToggle({
 		refreshCondition()
 	end,
 	Tooltip = "Prefer old autoplayer while that function is enabled"
-})
+}):Set(false)
 
 frameworkTab:AddLabel({
 	Text = "Prefer Native Autoplayer\n<b>You might wanna disable that function to use new experimental and better autoplayer</b>"
