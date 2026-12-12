@@ -3,7 +3,7 @@ local cons = { }
 local GITHUB = "https://raw.githubusercontent.com/Its-Kawi/"
 local util = (getfenv().getgenv or function() return _G end)().QKUtil or (function() local url = GITHUB .. "Utilities/refs/heads/main/Utility/Main.lua" local rf, IF = getfenv().readfile or getfenv().read_file, getfenv().isfile or getfenv().is_file return loadstring(rf and IF and IF("QUtil/Utility.lua") and rf("QUtil/Utility.lua") or getfenv().request and getfenv().request({ Url = url, Method = "GET" }).Body or game:HttpGet(url))() end)()
 
-local window = util:NullFireWindow()
+local window = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Libraries/Window/Main.lua")
 local gpf = workspace:WaitForChild("GameplayFolder", 1)
 
 if not gpf then
@@ -16,7 +16,7 @@ local fire = util:Fire()
 local other = util:Other()
 local event = util:Event()
 local physics = util:Physics()
-local pipes = util:PressureTubePuzzle()
+local pipes = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Loaders/Pressure/TubePuzzle.lua")
 
 local fpp, fti, touch = fire.fireproximityprompt, fire.firetouchinterest, fire.touchpart
 
@@ -1690,7 +1690,7 @@ do -- autoplay
 			if values.AutoPlay.Enabled and not autohiding then
 				local s, e = pcall(autoplayLoop)
 				if not s then
-					warn(e)
+					warn("AUTOPLAY LOOP ERROR:", e)
 				end
 			end
 
@@ -2634,7 +2634,7 @@ local function onInstance(v : Instance, alreadyExisted)
 				local name = getName(model, type):gsub("Pakrour", "Parkour")
 				local rot, isLight = getRotation(name, type)
 
-				esp.new(p, {
+				local newESP = esp.new(p, {
 					Highlight = false,
 					Text = name,
 					RotationLevel = rot
@@ -2645,6 +2645,8 @@ local function onInstance(v : Instance, alreadyExisted)
 				elseif type == "Item" then
 					if model.Parent.Name == "DroppedItems" or model:GetAttribute("Price") then return end
 					if name:match("Document") then
+						newESP.Visible = false
+						
 						local room = currentRoom
 						while room == currentRoom do wait(0.1) end
 						
@@ -2652,6 +2654,7 @@ local function onInstance(v : Instance, alreadyExisted)
 							insert(tables.Documents, v)
 						end
 						
+						newESP.Visible = true
 						return
 					end
 					
@@ -2663,6 +2666,8 @@ local function onInstance(v : Instance, alreadyExisted)
 					insert(tables[(isLight and "Light" or not nonSpecial and "Special" or "") .. "Items"], v)
 				elseif type == "Interactable" then
 					if name:match("Document") then
+						newESP.Visible = false
+
 						local room = currentRoom
 						while room == currentRoom do wait(0.1) end
 
@@ -2670,12 +2675,12 @@ local function onInstance(v : Instance, alreadyExisted)
 							insert(tables.Documents, v)
 						end
 
+						newESP.Visible = true
 						return
 					end
 					
 					local IT, IN = model:GetAttribute("InteractionType"), model:GetAttribute("ItemName")
 					if IT and IN and rstorage.Interactions:FindFirstChild(IT, true) and not rstorage.Interactions:FindFirstChild(IN, true) and IT ~= IN and not model:GetAttribute("Price") then
-						print("IS SPECIAL", model:GetFullName())
 						insert(tables.SpecialItems, v)
 					end
 				end
