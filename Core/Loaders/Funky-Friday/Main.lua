@@ -57,6 +57,8 @@ local unfairRange, pna, frh, ape
 local hideWhenFramework = { }
 
 local function refreshCondition()
+	if not unfairRange or not ape or not pna or not frh then return end
+	
 	local v = not ape.Value or pna.Value
 	unfairRange.Disabled = v or not frh.Value
 	unfairRange.Condition = not v
