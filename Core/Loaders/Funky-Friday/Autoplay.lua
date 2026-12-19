@@ -6,7 +6,7 @@ local settings = {
 	Version = "2.18 [beta]", -- autoplayer version
 
 	Author = {
-		DiscordServer = "https://discord.gg/4bexJD6WVT",
+		DiscordServer = "https://discord.gg/2BNyKNzsve",
 		Discord = "@its_kawi"
 	},
 
@@ -329,7 +329,7 @@ local bridge if canUseFramework then
 
 		local conn = actorBridge.new(actor)
 
-		spawn(run_on_actor, actor, (util:HttpGet(GITHUB .. "Null-Fire/refs/heads/main/Core/Loaders/Funky-Friday/FrameworkAutoplay.lua")), conn.ID) -- this will be the code that gonna be ran under an actor
+		spawn(run_on_actor, actor, (util:HttpGet(GITHUB .. "Fentanyl/refs/heads/main/Core/Loaders/Funky-Friday/FrameworkAutoplay.lua")), conn.ID) -- this will be the code that gonna be ran under an actor
 
 		local br = actorBridge.newSyncedTable(conn, {
 			[0] = false,				-- [POST] Failed
