@@ -50,7 +50,7 @@ end)
 local autoplayTab = window:AddTab("AP", { Text = "Auto Play", Icon = "l://play" })
 autoplayTab:AddLabel({ Text = "Auto Player version: <b>" .. lib.Version .. "</b>" })
 autoplayTab:AddLabel({ Text = "Quick fixes if autoplay does not work or works unstable:\n1. Change your note skin - sometimes autoplayer interprets your note skin as death/poison note\n2. Hit Offset in Funky Friday's settings missmatch the one in the script" })
-autoplayTab:AddLabel({ Text = "If you found a bug, you can report it in NullFire tab. If you have an idea/suggestion, join our discord (also NullFire tab) and tell it there!" })
+autoplayTab:AddLabel({ Text = "If you found a bug, you can report it in Fentanyl tab. If you have an idea/suggestion, join our discord (also Fentanyl tab) and tell it there!" })
 
 local autoplay = autoplayTab:AddLeftGroupbox("A", { Text = "Auto Play" })
 local unfairRange, pna, frh, ape
@@ -342,12 +342,12 @@ local moreStats = extra:AddToggle({
 	Text = "Extra Stats",
 	Value = lib.MoreStats,
 	Callback = function(val)
-		lib.MoreStats = val and (showNull.Value and "<font color=\"#BB33FF\">NullFire</font>" or true) or false
+		lib.MoreStats = val and (showNull.Value and "<font color=\"#BB33FF\">Fentanyl</font>" or true) or false
 	end
 })
 
 showNull = extra:AddCheckBox({
-	Text = "NullFire in extra stats",
+	Text = "Fentanyl in extra stats",
 	Value = lib.MoreStats ~= false,
 	Callback = function(val)
 		if moreStats.Value then
