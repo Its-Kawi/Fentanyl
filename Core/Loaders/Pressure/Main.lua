@@ -3,7 +3,7 @@ local cons = { }
 local GITHUB = "https://raw.githubusercontent.com/Its-Kawi/"
 local util = (getfenv().getgenv or function() return _G end)().QKUtil or (function() local url = GITHUB .. "Utilities/refs/heads/main/Utility/Main.lua" local rf, IF = getfenv().readfile or getfenv().read_file, getfenv().isfile or getfenv().is_file return loadstring(rf and IF and IF("QUtil/Utility.lua") and rf("QUtil/Utility.lua") or getfenv().request and getfenv().request({ Url = url, Method = "GET" }).Body or game:HttpGet(url))() end)()
 
-local window = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Libraries/Window/Main.lua")
+local window = util:Load("https://raw.githubusercontent.com/Its-Kawi/Fentanyl/refs/heads/main/Core/Libraries/Window/Main.lua")
 local gpf = workspace:WaitForChild("GameplayFolder", 1)
 
 if not gpf then
@@ -16,7 +16,7 @@ local fire = util:Fire()
 local other = util:Other()
 local event = util:Event()
 local physics = util:Physics()
-local pipes = util:Load("https://raw.githubusercontent.com/Its-Kawi/Null-Fire/refs/heads/main/Core/Loaders/Pressure/TubePuzzle.lua")
+local pipes = util:Load("https://raw.githubusercontent.com/Its-Kawi/Fentanyl/refs/heads/main/Core/Loaders/Pressure/TubePuzzle.lua")
 
 local fpp, fti, touch = fire.fireproximityprompt, fire.firetouchinterest, fire.touchpart
 
@@ -2039,7 +2039,7 @@ do
 		end
 		
 		playerSpoofer.Enabled = autohiding or values.Anti.RatRace
-		playerSpoofer.Velocity = values.Anti.RatRace and v3(0, 0, 0) or false
+		playerSpoofer.Velocity = values.Anti.RatRace and v3(0, 0, 0) or nil
 		
 		if values.Other.BetterDoors then
 			local toRemove = { }
